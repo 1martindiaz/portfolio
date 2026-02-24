@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Martin Diaz | Portfolio</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body {
+      background-color: #f4f4f4;
+      color: #222;
+      line-height: 1.6;
+    }
+
+    header {
+      background-color: #111;
+      color: white;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .contact-links {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .contact-label {
+      color: #ffffff;
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+      .contact-links a {
+        text-decoration: none;
+        color: white;
+        font-size: 1rem;
+        padding: 8px 14px;
+        border: 1px solid #444;
+        border-radius: 6px;
+        transition: all 0.2s ease;
+      }
+
+      .contact-links a:hover {
+        background-color: #333;
+        border-color: #666;
+      }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-size: 1.8rem;
+      border-bottom: 2px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1100px) {
+      .projects {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .projects {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      margin-top: 15px;
+      padding: 8px 14px;
+      border: none;
+      background-color: #111;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .btn:hover {
+      background-color: #333;
+    }
+
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .skill-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background-color: #111;
+      color: white;
+      margin-top: 40px;
+    }
+
+    /* ---------- MODAL ---------- */
+
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.6);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal-content {
+      background-color: white;
+      width: 70%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 30px;
+      border-radius: 12px;
+      position: relative;
+      animation: fadeIn 0.2s ease;
+    }
+
+    .close {
+      position: absolute;
+      top: 15px;
+      right: 20px;
+      font-size: 22px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .modal img {
+      width: 100%;
+      margin-top: 20px;
+      border-radius: 8px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Martín Díaz</h1>
+    <p>Estudiante de Ingeniería Informática en la Facultad de Ingeniería de la Universidad de Buenos Aires</p>
+
+    <div class="contact-links">
+      <span class="contact-label">Contactame:</span>
+
+      <a href="mailto:martin.faltum04@gmail.com">📧martin.faltum04@gmail.com</a>
+      <a href="https://github.com/1martindiaz" target="_blank">💻GitHub</a>
+      <a href="https://linkedin.com/in/1martindiaz" target="_blank">💼LinkedIn</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Sobre mí</h2>
+    <p>
+      Soy estudiante de 3er año en la Facultad de Ingeniería de la Universidad de Buenos Aires en las carreras de Ingeniería Informática y Licenciatura en Análisis en Sistemas. 
+      Como veremos a continuación, cuento con experiencia en el desarrollo de proyectos académicos de pequeña y mediana envergadura.
+    </p>
+  </section>
+
+<section>
+  <h2>Habilidades Técnicas</h2>
+
+  <div class="skills">
+    <div class="skill-box">
+      <h3>Lenguajes de Programación</h3>
+      <p>Rust, Java, Python, C, Assembly, Cuis Smalltalk</p>
+    </div>
+
+    <div class="skill-box">
+      <h3>Algunos conceptos estudiados</h3>
+      <p>Estructuras de datos, patrones y principios de diseño, Modelo-Vista-Controlador, TDD, concurrencia, big data, clustering, machine learning, diagramas UML, paradigmas fundamentales</p>
+    </div>
+
+    <div class="skill-box">
+      <h3>Herramientas utilizadas</h3>
+      <p>GitHub, GCC, GDB, Linux, Colab</p>
+    </div>
+  </div>
+
+  <div style="margin-top: 40px;">
+    <h3 style="margin-bottom: 15px;">Experiencia académica aplicada</h3>
+
+    <ul style="margin-left: 20px; line-height: 1.8;">
+      <li>Desarrollo de programas interactivos a traves de interfaces gráficas (minijuegos en Java, C y Python) </li>
+      <li>Procesamiento y análisis de volúmenes de datos de mediana envergadura.</li>
+      <li>Implementación de estructuras de datos básicas desde cero en C.</li>
+      <li>Desarrollo de componentes de sistemas operativos (shell, scheduler, file system).</li>
+      <li>Programación en bajo nivel (C, Assembly, Logisim) vinculada al funcionamiento interno del hardware.</li>
+      <li>Estudio de diferentes paradigmas de programación (Programación orientada a objetos, Programación orientada a eventos, Programación Lógica, Programación funcional).</li>
+      <li>Modelación de software aplicando TDD</li>
+    </ul>
+  </div>
+
+</section>
+
+  <section>
+    <h2>Algunos proyectos a destacar</h2>
+    <div class="projects">
+
+      <div class="card">
+        <h3>Programa de videoconferencias - WebRTC en Rust</h3>
+        <p>
+          Se desarrolló una versión en el lenguaje Rust del stack WebRTC,
+          posibilitando la realización de videoconferencias entre usuarios
+          en distintos dispositivos.
+        </p>
+        <button class="btn" onclick="openModal('webrtc')">Ver más</button>
+      </div>
+
+      <div class="card">
+        <h3>Modelos Predictivos en Python - Machine Learning </h3>
+        <p>Proyecto de Machine Learning con múltiples modelos predictivos desarrollados en Python con Pandas
+          para determinar cuándo un paciente tiene una enfermedad cardíaca.</p>
+        <button class="btn" onclick="openModal('ml')">Ver más</button>
+      </div>
+
+      <div class="card">
+        <h3>Implementación en C de una terminal shell</h3>
+        <p>En este proyecto desarrollamos una serie de algoritmos para cubrir 
+          las funcionalidades básicas que tiene una terminal de comandos shell.
+          para lograr esto, hicimos uso de diferentes syscalls para comunicarnos con el sistema operativo.</p>
+        <button class="btn" onclick="openModal('sisop')">Ver más</button>
+      </div>
+
+      <div class="card">
+        <h3>Kanban con TDD en Cuis Smalltalk</h3>
+        <p>
+          Diseño e implementación de un tablero Kanban aplicando 
+          Test-Driven Development (TDD) y principios de diseño orientado a objetos,
+          priorizando extensibilidad y calidad de modelo.
+        </p>
+        <button class="btn" onclick="openModal('tdd')">Ver más</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Martín Díaz</p>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="modal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal()">&times;</span>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(project) {
+      const modal = document.getElementById("modal");
+      const body = document.getElementById("modal-body");
+
+      if (project === "webrtc") {
+        body.innerHTML = `
+          <h2>WebRTC en Rust</h2>
+
+          <h3>Contexto</h3>
+          <p>
+            Proyecto intermedio de la carrera desarrollado durante un cuatrimestre completo,
+            con seguimiento semanal y dinámica de trabajo basada en sprints.
+            El objetivo fue construir una solución realista de videoconferencias,
+            aplicando buenas prácticas de ingeniería y trabajo en equipo.
+          </p>
+
+          <h3>Trabajo en equipo y metodología</h3>
+          <p>
+            El desarrollo se realizó en un equipo de cuatro integrantes,
+            utilizando GitHub como herramienta central para control de versiones,
+            revisión de código y gestión de ramas.
+            Se planificaban entregas semanales, coordinando tareas e integraciones
+            de manera similar a un entorno profesional.
+          </p>
+
+          <h3>Descripción técnica</h3>
+          <p>
+            Se implementaron en Rust los protocolos centrales del stack WebRTC,
+            respetando sus especificaciones y garantizando compatibilidad con clientes existentes, entre otros:
+          </p>
+
+          <ul>
+            <li>Implementación de SDP para negociación de sesiones.</li>
+            <li>ICE para descubrimiento y selección de rutas entre pares (arquitectura P2P).</li>
+            <li>RTP y RTCP para transmisión de video y audio en tiempo real.</li>
+            <li>DTLS + SRTP para asegurar la comunicación peer-to-peer de forma cifrada.</li>
+            <li>Servidor central de signaling para autenticación y coordinación de llamadas (arquitectura cliente-servidor).</li>
+            <li>SCTP + DCEP para la transferencia de archivos de forma segura entre los clientes de una llamada.</li>
+            </ul>
+
+          <h3>Aspectos destacados</h3>
+          <p>
+            Se diseñó una arquitectura híbrida cliente-servidor + peer-to-peer.
+            La transmisión de video, audio y transeferencia de archivos incluyó manejo de concurrencia,
+            control de pérdida y desordenamiento de paquetes,
+            estrategias de sincronización para mitigar variaciones de red, etc.
+          </p>
+         
+          <h3>Arquitectura general</h3>
+          <p>
+          La siguiente figura resume la arquitectura híbrida del sistema,
+          combinando un servidor central de signaling con comunicación peer-to-peer segura entre usuarios.
+          </p>
+          <img src="assets/arquitectura-web-rtc.svg" 
+          alt="Diagrama de arquitectura WebRTC" 
+          style="width:100%; margin-top:20px; border-radius:10px;">
+        `;
+      }
+
+      if (project === "ml") {
+        body.innerHTML = `
+          <h2>Modelos Predictivos - Heart Disease</h2>
+
+          <h3>Objetivo del proyecto</h3>
+          <p>
+            Desarrollo de un pipeline completo de Machine Learning para un problema
+            de clasificación binaria en el dominio de salud.
+            El foco estuvo en aplicar buenas prácticas de ingeniería de datos,
+            validación correcta y construcción de modelos reproducibles.
+          </p>
+
+          <h3>Ingeniería y herramientas utilizadas</h3>
+          <ul>
+            <li>Construcción de <strong>pipelines con scikit-learn</strong>.</li>
+            <li>Separación adecuada de entrenamiento y validación (train/test split + cross validation).</li>
+            <li><strong>Feature engineering:</strong> One Hot Encoding y Mean Encoding.</li>
+            <li>Búsqueda de hiperparámetros con <strong>RandomizedSearchCV</strong>.</li>
+            <li>Control de reproducibilidad mediante random_state.</li>
+            <li>Exportación de predicciones en formato productivo (CSV).</li>
+          </ul>
+
+          <h3>Modelado</h3>
+          <p>
+            Se trabajó con distintos enfoques de modelado para comprender
+            el comportamiento de algoritmos lineales y no lineales:
+          </p>
+
+          <ul>
+            <li><strong>Regresión Logística</strong> como baseline interpretable.</li>
+            <li><strong>Random Forest</strong> para capturar relaciones no lineales.</li>
+            <li><strong>XGBoost</strong> como modelo de boosting optimizado.</li>
+          </ul>
+
+          <h3>Evaluación y análisis</h3>
+          <ul>
+            <li>Análisis de importancia de features.</li>
+            <li>Curva ROC y matriz de confusión.</li>
+            <li>Ajuste del threshold según criterio de negocio.</li>
+            <li>Comparación entre interpretabilidad y performance.</li>
+          </ul>
+
+          <h3>Competencias desarrolladas</h3>
+          <ul>
+            <li>Diseño estructurado de proyectos de Machine Learning.</li>
+            <li>Validación sin data leakage.</li>
+            <li>Comprensión de trade-offs entre modelos.</li>
+            <li>Comunicación de resultados mediante visualizaciones claras.</li>
+          </ul>
+        `;
+      }
+
+      if (project === "sisop") {
+        body.innerHTML = `
+          <h2>Implementación de Shell en C</h2>
+
+          <h3>Descripción general</h3>
+          <p>
+            Desarrollo desde cero de una terminal tipo Unix en lenguaje C,
+            replicando el comportamiento esencial de una shell real.
+            El proyecto permitió trabajar directamente con procesos,
+            descriptores de archivo, señales y syscalls del sistema operativo.
+          </p>
+
+          <h3>Conceptos de Sistemas Operativos aplicados</h3>
+          <ul>
+            <li>Creación y manejo de procesos con <strong>fork()</strong>.</li>
+            <li>Ejecución de binarios mediante la familia <strong>exec()</strong>.</li>
+            <li>Sincronización con <strong>wait() y waitpid()</strong>.</li>
+            <li>Manipulación de file descriptors (stdin, stdout, stderr).</li>
+            <li>Redirecciones utilizando <strong>dup2()</strong> y <strong>open()</strong>.</li>
+            <li>Comunicación entre procesos mediante <strong>pipes</strong>.</li>
+            <li>Manejo de señales con <strong>sigaction()</strong> (SIGCHLD).</li>
+            <li>Gestión de process groups para trabajos en segundo plano.</li>
+          </ul>
+
+          <h3>Funcionalidades implementadas</h3>
+          <ul>
+            <li>Ejecución de comandos con búsqueda en <code>$PATH</code>.</li>
+            <li>Soporte de argumentos dinámicos (argc / argv).</li>
+            <li>Redirecciones: <code>&lt;</code>, <code>&gt;</code>, <code>2&gt;</code> y <code>2&gt;&amp;1</code>.</li>
+            <li>Pipes simples y múltiples (<code>|</code>).</li>
+            <li>Expansión de variables de entorno y pseudo-variable <code>$?</code>.</li>
+            <li>Variables de entorno temporarias por proceso.</li>
+            <li>Built-ins: <code>cd</code>, <code>pwd</code>, <code>exit</code>.</li>
+            <li>Ejecución de procesos en segundo plano (<code>&amp;</code>).</li>
+          </ul>
+
+          <h3>Aspectos técnicos destacados</h3>
+          <p>
+            Se trabajó directamente sobre el modelo de procesos de Unix,
+            comprendiendo la diferencia entre espacio de usuario y kernel,
+            el comportamiento de reemplazo de imagen de proceso con exec(),
+            y la importancia de cerrar correctamente file descriptors
+            para evitar fugas y bloqueos en pipes.
+          </p>
+
+          <p>
+            La implementación de procesos en background requirió
+            manejo explícito de señales y grupos de procesos,
+            evitando condiciones de carrera entre el handler de SIGCHLD
+            y la lógica principal de la shell.
+          </p>
+
+          <h3>Competencias desarrolladas</h3>
+          <ul>
+            <li>Programación a bajo nivel en C.</li>
+            <li>Interacción directa con el sistema operativo vía syscalls.</li>
+            <li>Comprensión del ciclo de vida de procesos.</li>
+            <li>Depuración de errores relacionados con concurrencia.</li>
+          </ul>
+        `;
+      }
+
+      if (project === "tdd") {
+        body.innerHTML = `
+          <h2>Kanban Board con TDD - Cuis Smalltalk</h2>
+
+          <h3>Enfoque</h3>
+          <p>
+            Desarrollo iterativo de un modelo de dominio para la gestión de historias de usuario,
+            utilizando Test-Driven Development (TDD) como estrategia principal.
+            El foco estuvo en lograr un diseño flexible, extensible y libre de código duplicado.
+          </p>
+
+          <h3>Conceptos aplicados</h3>
+          <ul>
+            <li>Diseño guiado por comportamiento (tests como especificación ejecutable).</li>
+            <li>Encapsulamiento de reglas de negocio en el modelo.</li>
+            <li>Eliminación temprana de código duplicado.</li>
+            <li>Refactorizaciones incrementales manteniendo tests exitosos.</li>
+            <li>Polimorfismo, POO, asignación de responsabilides a conciencia</li>
+          </ul>
+
+          <h3>Modelado del dominio</h3>
+          <p>
+            El sistema modela historias de usuario que transitan por distintos estados
+            ("Pendiente", "En Progreso", "Finalizada") con reglas de transición dependientes
+            del rol que ejecuta la acción.
+          </p>
+
+          <ul>
+            <li>Reglas de transición encapsuladas para evitar lógica condicional dispersa (if's).</li>
+            <li>Soporte de múltiples roles (Developer, Product Owner, QA) con permisos diferenciados.</li>
+            <li>Extensibilidad para incorporar nuevos estados y reglas sin modificar el modelo central.</li>
+          </ul>
+
+          <h3>Competencias desarrolladas</h3>
+          <ul>
+            <li>Diseño orientado a objetos avanzado.</li>
+            <li>Modelado de reglas de negocio complejas.</li>
+            <li>Escritura de tests mantenibles y expresivos.</li>
+            <li>Refactorización segura basada en cobertura de tests.</li>
+            <li>Pensamiento en términos de dominio del problema y desarrollo incremental. </li>
+            <li>Satisfacer la demanda de tener siempre un modelo funcional</li>
+          </ul>
+        `;
+      }
+
+      modal.style.display = "flex";
+    }
+
+    function closeModal() {
+      document.getElementById("modal").style.display = "none";
+    }
+
+    window.onclick = function(event) {
+      const modal = document.getElementById("modal");
+      if (event.target === modal) {
+        modal.style.display = "none";
+      }
+    }
+  </script>
+
+</body>
+</html>
